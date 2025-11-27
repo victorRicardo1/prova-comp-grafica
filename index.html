@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Galeria de Superfícies — Futurista</title>
+  <style>
+    html,body { margin:0; height:100%; background:#000; color:#0ff; font-family: sans-serif; }
+    canvas { display:block; }
+    #hud {
+      position: fixed; left: 10px; top: 10px; z-index: 20;
+      background: rgba(0,0,0,0.45); padding: 10px; border-radius: 8px; color: #0ff; font-size: 13px;
+    }
+    #overlay {
+      position: fixed; right: 10px; top: 10px; z-index: 20;
+      background: rgba(0,0,0,0.45); padding: 10px; border-radius: 8px; color:#fff; font-size:12px;
+    }
+    button { margin:4px; }
+  </style>
+</head>
+<body>
+  <div id="hud">
+    <div><strong>Galeria Futurista</strong></div>
+    <div>
+      <button id="btn-torus">1 Torus</button>
+      <button id="btn-lathe">2 Lathe</button>
+      <button id="btn-extrude">Extrude</button>
+    </div>
+    <div style="margin-top:6px">
+      <button id="btn-bezier">Bezier</button>
+      <button id="btn-spline">B-Spline</button>
+    </div>
+    <div style="margin-top:6px">
+      <button id="btn-shading">F: Flat/Phong</button>
+      <button id="btn-texture">T: Texture</button>
+      <button id="btn-wire">W: Wireframe</button>
+      <button id="btn-cull">C: Culling</button>
+      <button id="btn-opt">O: Toggle Frustum Culling</button>
+    </div>
+    <div style="margin-top:6px">
+      <small>Move: mouse drag • Scroll: zoom</small><br />
+      <small>WASD + QE: translate object</small>
+    </div>
+    <div style="margin-top:6px">FPS: <span id="fps">--</span></div>
+    <div style="margin-top:6px">Active: <span id="activeSurface">torus</span></div>
+  </div>
+
+  <div id="overlay" aria-hidden>
+    <div><strong>M/V/P</strong></div>
+    <div id="matrices" style="font-family: monospace; font-size: 11px; white-space: pre;"></div>
+  </div>
+
+  <canvas id="viewport"></canvas>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
