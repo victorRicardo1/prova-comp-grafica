@@ -3,7 +3,7 @@ import * as THREE from "three";
 export function createSurfaces(state) {
   const baseMaterial = new THREE.MeshPhongMaterial({
     color: 0x00ffff,
-    shininess: 90,
+    shininess: 100,
     specular: 0x0099ff,
     flatShading: false,
     side: THREE.FrontSide,
@@ -16,7 +16,6 @@ export function createSurfaces(state) {
   torus.material._originalMap = torus.material.map || null;
   state.scene.add(torus);
 
-  // Lathe (revolution)
   const points = [];
   for (let i = 0; i < 50; i++) {
     const t = i / 49;
@@ -29,15 +28,12 @@ export function createSurfaces(state) {
   const lathe = new THREE.Mesh(latheGeom, baseMaterial.clone());
   lathe.position.set(2.5, 0, 0);
   lathe.name = "lathe";
-  // lathe interior visible by default (DoubleSide) to avoid "hole black" confusion
   lathe.material.side = THREE.DoubleSide;
   lathe.material._originalMap = lathe.material.map || null;
   state.scene.add(lathe);
 
-  // store
   state.surfaces = { torus, lathe };
 
-  // initial visibility
   Object.values(state.surfaces).forEach(m => m.visible = false);
   const start = state.currentSurface || "torus";
   if (state.surfaces[start]) state.surfaces[start].visible = true;

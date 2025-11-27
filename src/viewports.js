@@ -22,24 +22,20 @@ export function renderViewports(state) {
   const w = window.innerWidth;
   const h = window.innerHeight;
 
-  // update delta/time
   const now = performance.now();
   state.delta = (now - (state.lastTime || now)) / 1000;
   state.lastTime = now;
 
-  // update controls
   controls.update();
 
   renderer.clear();
   renderer.setScissorTest(true);
 
-  // left viewport - perspective (70%)
   const wLeft = Math.floor(w * 0.7);
   renderer.setViewport(0, 0, wLeft, h);
   renderer.setScissor(0, 0, wLeft, h);
   renderer.render(scene, cameraMain);
 
-  // right viewport - ortho (30%)
   const wRight = w - wLeft;
   renderer.setViewport(wLeft, 0, wRight, h);
   renderer.setScissor(wLeft, 0, wRight, h);
@@ -47,7 +43,6 @@ export function renderViewports(state) {
 
   renderer.setScissorTest(false);
 
-  // update matrices overlay
   const matDiv = document.getElementById("matrices");
   if (matDiv) {
     const M = scene.children.length && scene.children[0] ? scene.children[0].matrixWorld : null;
